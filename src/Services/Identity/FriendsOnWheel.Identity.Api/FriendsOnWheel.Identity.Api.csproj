@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>a1b2c3d4-e5f6-7890-abcd-ef1234567890</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="10.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\FriendsOnWheel.ServiceDefaults\FriendsOnWheel.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\..\..\Shared\FriendsOnWheel.Contracts\FriendsOnWheel.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\Shared\FriendsOnWheel.Persistence\FriendsOnWheel.Persistence.csproj" />
+    <ProjectReference Include="..\FriendsOnWheel.Identity.Application\FriendsOnWheel.Identity.Application.csproj" />
+    <ProjectReference Include="..\FriendsOnWheel.Identity.Infrastructure\FriendsOnWheel.Identity.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

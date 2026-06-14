@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+    <UserSecretsId>a1b2c3d4-e5f6-7890-abcd-ef1234567890</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FriendsOnWheel.ServiceDefaults\FriendsOnWheel.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\Shared\FriendsOnWheel.Contracts\FriendsOnWheel.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

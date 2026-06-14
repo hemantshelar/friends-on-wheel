@@ -1,0 +1,46 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FriendsOnWheel.AppHost/FriendsOnWheel.AppHost.csproj" />
+    <Project Path="src/FriendsOnWheel.Gateway/FriendsOnWheel.Gateway.csproj" />
+    <Project Path="src/FriendsOnWheel.Migrator/FriendsOnWheel.Migrator.csproj" />
+    <Project Path="src/FriendsOnWheel.ServiceDefaults/FriendsOnWheel.ServiceDefaults.csproj" />
+    <Project Path="src/FriendsOnWheel.Web/FriendsOnWheel.Web.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/Agent/">
+    <Project Path="src/Services/Agent/FriendsOnWheel.Agent.Api/FriendsOnWheel.Agent.Api.csproj" />
+    <Project Path="src/Services/Agent/FriendsOnWheel.Agent.Application/FriendsOnWheel.Agent.Application.csproj" />
+    <Project Path="src/Services/Agent/FriendsOnWheel.Agent.Infrastructure/FriendsOnWheel.Agent.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Events/">
+    <Project Path="src/Services/Events/FriendsOnWheel.Events.Api/FriendsOnWheel.Events.Api.csproj" />
+    <Project Path="src/Services/Events/FriendsOnWheel.Events.Application/FriendsOnWheel.Events.Application.csproj" />
+    <Project Path="src/Services/Events/FriendsOnWheel.Events.Domain/FriendsOnWheel.Events.Domain.csproj" />
+    <Project Path="src/Services/Events/FriendsOnWheel.Events.Infrastructure/FriendsOnWheel.Events.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Identity/">
+    <Project Path="src/Services/Identity/FriendsOnWheel.Identity.Api/FriendsOnWheel.Identity.Api.csproj" />
+    <Project Path="src/Services/Identity/FriendsOnWheel.Identity.Application/FriendsOnWheel.Identity.Application.csproj" />
+    <Project Path="src/Services/Identity/FriendsOnWheel.Identity.Domain/FriendsOnWheel.Identity.Domain.csproj" />
+    <Project Path="src/Services/Identity/FriendsOnWheel.Identity.Infrastructure/FriendsOnWheel.Identity.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Notifications/">
+    <Project Path="src/Services/Notifications/FriendsOnWheel.Notifications.Api/FriendsOnWheel.Notifications.Api.csproj" />
+    <Project Path="src/Services/Notifications/FriendsOnWheel.Notifications.Application/FriendsOnWheel.Notifications.Application.csproj" />
+    <Project Path="src/Services/Notifications/FriendsOnWheel.Notifications.Domain/FriendsOnWheel.Notifications.Domain.csproj" />
+    <Project Path="src/Services/Notifications/FriendsOnWheel.Notifications.Infrastructure/FriendsOnWheel.Notifications.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Users/">
+    <Project Path="src/Services/Users/FriendsOnWheel.Users.Api/FriendsOnWheel.Users.Api.csproj" />
+    <Project Path="src/Services/Users/FriendsOnWheel.Users.Application/FriendsOnWheel.Users.Application.csproj" />
+    <Project Path="src/Services/Users/FriendsOnWheel.Users.Domain/FriendsOnWheel.Users.Domain.csproj" />
+    <Project Path="src/Services/Users/FriendsOnWheel.Users.Infrastructure/FriendsOnWheel.Users.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/FriendsOnWheel.Contracts/FriendsOnWheel.Contracts.csproj" />
+    <Project Path="src/Shared/FriendsOnWheel.Persistence/FriendsOnWheel.Persistence.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FriendsOnWheel.Tests/FriendsOnWheel.Tests.csproj" />
+  </Folder>
+</Solution>

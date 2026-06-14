@@ -1,0 +1,65 @@
+@page "/auth/callback"
+@using FriendsOnWheel.Contracts.Auth
+@using FriendsOnWheel.Contracts.Dtos
+@using FriendsOnWheel.Contracts.Enums
+@using FriendsOnWheel.Web.Services
+@inject TokenService TokenService
+@inject JwtAuthenticationStateProvider AuthStateProvider
+@inject NavigationManager NavigationManager
+
+<PageTitle>Signing in...</PageTitle>
+
+<div class="text-center py-5">
+    @if (!string.IsNullOrWhiteSpace(_error))
+    {
+        <div class="alert alert-danger">@_error</div>
+        <a class="btn btn-primary" href="/">Return home</a>
+    }
+    else
+    {
+        <p>Completing sign-in...</p>
+    }
+</div>
+
+@code {
+    private string? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var uri = NavigationManager.ToAbsoluteUri(NavigationManager.Uri);
+        var query = Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(uri.Query);
+
+        if (!query.TryGetValue("access_token", out var accessToken) || string.IsNullOrWhiteSpace(accessToken))
+        {
+            _error = "Missing access token.";
+            return;
+        }
+
+        if (!query.TryGetValue("expires_at", out var expiresAtRaw)
+            || !DateTimeOffset.TryParse(expiresAtRaw, out var expiresAt))
+        {
+            _error = "Missing or invalid token expiry.";
+            return;
+        }
+
+        await TokenService.SetTokenAsync(new AuthTokenResponse
+        {
+            AccessToken = accessToken!,
+            ExpiresAt = expiresAt,
+            TokenType = query.TryGetValue("token_type", out var tokenType) ? tokenType.ToString() : "Bearer",
+        });
+
+        AuthStateProvider.NotifyStateChanged();
+
+        var principal = TokenService.ParsePrincipal(accessToken);
+        var status = principal?.FindFirst(FoWClaimTypes.UserStatus)?.Value;
+
+        if (string.Equals(status, UserStatus.Pending.ToString(), StringComparison.OrdinalIgnoreCase))
+        {
+            NavigationManager.NavigateTo("/account/pending", replace: true);
+            return;
+        }
+
+        NavigationManager.NavigateTo("/", replace: true);
+    }
+}

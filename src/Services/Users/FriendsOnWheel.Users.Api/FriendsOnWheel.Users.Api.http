@@ -1,0 +1,6 @@
+@FriendsOnWheel.Users.Api_HostAddress = http://localhost:5143
+
+GET {{FriendsOnWheel.Users.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

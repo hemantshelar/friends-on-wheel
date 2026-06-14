@@ -1,0 +1,21 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.0.0">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>a1b2c3d4-e5f6-7890-abcd-ef1234567890</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FriendsOnWheel.Web\FriendsOnWheel.Web.csproj" />
+    <ProjectReference Include="..\FriendsOnWheel.Gateway\FriendsOnWheel.Gateway.csproj" />
+    <ProjectReference Include="..\Services\Identity\FriendsOnWheel.Identity.Api\FriendsOnWheel.Identity.Api.csproj" />
+    <ProjectReference Include="..\Services\Users\FriendsOnWheel.Users.Api\FriendsOnWheel.Users.Api.csproj" />
+    <ProjectReference Include="..\Services\Events\FriendsOnWheel.Events.Api\FriendsOnWheel.Events.Api.csproj" />
+    <ProjectReference Include="..\Services\Notifications\FriendsOnWheel.Notifications.Api\FriendsOnWheel.Notifications.Api.csproj" />
+    <ProjectReference Include="..\Services\Agent\FriendsOnWheel.Agent.Api\FriendsOnWheel.Agent.Api.csproj" />
+  </ItemGroup>
+
+</Project>

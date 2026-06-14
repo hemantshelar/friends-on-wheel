@@ -1,0 +1,23 @@
+## Ignore Visual Studio / .NET
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.env
+appsettings.Development.local.json
+
+## User Secrets are outside repo
+secrets.json
+
+## IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+## Docker
+docker-compose.override.yml
+
+## OS
+Thumbs.db
+.DS_Store

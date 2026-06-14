@@ -1,0 +1,74 @@
+@page "/events"
+@attribute [Authorize(Policy = "ApprovedUser")]
+@using FriendsOnWheel.Web.Services
+@inject ApiClient ApiClient
+@rendermode InteractiveServer
+
+<PageTitle>Events</PageTitle>
+
+<div class="container py-4">
+    <h1>Upcoming events</h1>
+
+    @if (!string.IsNullOrWhiteSpace(_error))
+    {
+        <div class="alert alert-danger">@_error</div>
+    }
+
+    @if (_loading)
+    {
+        <p>Loading events...</p>
+    }
+    else if (_events.Count == 0)
+    {
+        <p class="text-muted">No events available yet.</p>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var item in _events)
+            {
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">@item.Title</h5>
+                            @if (!string.IsNullOrWhiteSpace(item.Location))
+                            {
+                                <p class="card-text text-muted mb-1">@item.Location</p>
+                            }
+                            <p class="card-text">
+                                <small>@item.StartsAt.ToLocalTime().ToString("f")</small>
+                            </p>
+                            @if (!string.IsNullOrWhiteSpace(item.Description))
+                            {
+                                <p class="card-text">@item.Description</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    private readonly List<EventDto> _events = [];
+    private bool _loading = true;
+    private string? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _events.Clear();
+            _events.AddRange(await ApiClient.GetEventsAsync());
+        }
+        catch (Exception ex)
+        {
+            _error = ex.Message;
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+}

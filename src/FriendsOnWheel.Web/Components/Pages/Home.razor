@@ -1,0 +1,22 @@
+﻿@page "/"
+@using FriendsOnWheel.Web.Services
+@inject LoginUrlService LoginUrlService
+@inject AuthenticationStateProvider AuthenticationStateProvider
+
+<PageTitle>Friends on Wheel</PageTitle>
+
+<div class="text-center py-5">
+    <h1 class="display-4">Friends on Wheel</h1>
+    <p class="lead">Connect with friends and discover local events.</p>
+
+    <AuthorizeView>
+        <Authorized>
+            <p class="text-muted">Signed in as @context.User.Identity?.Name</p>
+            <a class="btn btn-primary me-2" href="events">Browse events</a>
+            <a class="btn btn-outline-primary" href="agent">Open agent chat</a>
+        </Authorized>
+        <NotAuthorized>
+            <a class="btn btn-primary btn-lg" href="@LoginUrlService.GetGoogleLoginUrl()">Sign in with Google</a>
+        </NotAuthorized>
+    </AuthorizeView>
+</div>

@@ -1,0 +1,9 @@
+@inject LoginUrlService LoginUrlService
+@inject NavigationManager NavigationManager
+
+@code {
+    protected override void OnInitialized()
+    {
+        NavigationManager.NavigateTo(LoginUrlService.GetGoogleLoginUrl(), forceLoad: true);
+    }
+}

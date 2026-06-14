@@ -1,0 +1,5 @@
+# Copy to docker-compose.override.yml to customize local SQL password
+services:
+  sqlserver:
+    environment:
+      MSSQL_SA_PASSWORD: "YourLocalPassword123!"

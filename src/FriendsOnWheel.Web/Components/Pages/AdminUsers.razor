@@ -1,0 +1,146 @@
+@page "/admin/users"
+@attribute [Authorize(Policy = "AdminOnly")]
+@using FriendsOnWheel.Contracts.Enums
+@using FriendsOnWheel.Web.Services
+@inject ApiClient ApiClient
+@rendermode InteractiveServer
+
+<PageTitle>Manage users</PageTitle>
+
+<div class="container py-4">
+    <h1>Users</h1>
+
+    @if (!string.IsNullOrWhiteSpace(_message))
+    {
+        <div class="alert alert-info">@_message</div>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(_error))
+    {
+        <div class="alert alert-danger">@_error</div>
+    }
+
+    <div class="mb-3">
+        <label class="form-label">Filter by status</label>
+        <select class="form-select w-auto" @bind="_statusFilter" @bind:after="LoadUsersAsync">
+            <option value="">All</option>
+            @foreach (var status in Enum.GetValues<UserStatus>())
+            {
+                <option value="@status">@status</option>
+            }
+        </select>
+    </div>
+
+    @if (_loading)
+    {
+        <p>Loading users...</p>
+    }
+    else if (_users.Count == 0)
+    {
+        <p class="text-muted">No users found.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in _users)
+                    {
+                        <tr>
+                            <td>@user.DisplayName</td>
+                            <td>@user.Email</td>
+                            <td>@user.Role</td>
+                            <td><span class="badge text-bg-secondary">@user.Status</span></td>
+                            <td>@user.CreatedAt.ToLocalTime().ToString("g")</td>
+                            <td class="text-end">
+                                @if (user.Status == UserStatus.Pending)
+                                {
+                                    <button class="btn btn-sm btn-success me-1" @onclick="() => UpdateStatusAsync(user.Id, UserStatus.Approved)">Approve</button>
+                                    <button class="btn btn-sm btn-outline-danger me-1" @onclick="() => UpdateStatusAsync(user.Id, UserStatus.Blocked)">Reject</button>
+                                }
+                                else if (user.Status == UserStatus.Approved)
+                                {
+                                    <button class="btn btn-sm btn-warning" @onclick="() => UpdateStatusAsync(user.Id, UserStatus.Blocked)">Block</button>
+                                }
+                                else if (user.Status == UserStatus.Blocked)
+                                {
+                                    <button class="btn btn-sm btn-success" @onclick="() => UpdateStatusAsync(user.Id, UserStatus.Approved)">Unblock</button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@code {
+    private readonly List<UserDto> _users = [];
+    private bool _loading = true;
+    private string? _statusFilter;
+    private string? _message;
+    private string? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadUsersAsync();
+    }
+
+    private async Task LoadUsersAsync()
+    {
+        _loading = true;
+        _error = null;
+
+        try
+        {
+            UserStatus? status = string.IsNullOrWhiteSpace(_statusFilter)
+                ? null
+                : Enum.Parse<UserStatus>(_statusFilter);
+
+            _users.Clear();
+            _users.AddRange(await ApiClient.GetUsersAsync(status));
+        }
+        catch (Exception ex)
+        {
+            _error = ex.Message;
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task UpdateStatusAsync(Guid id, UserStatus status)
+    {
+        _message = null;
+        _error = null;
+
+        try
+        {
+            var updated = await ApiClient.UpdateUserStatusAsync(id, status);
+            if (updated is null)
+            {
+                _error = "User not found.";
+                return;
+            }
+
+            _message = $"Updated {updated.Email} to {updated.Status}.";
+            await LoadUsersAsync();
+        }
+        catch (Exception ex)
+        {
+            _error = ex.Message;
+        }
+    }
+}
